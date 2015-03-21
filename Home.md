@@ -103,7 +103,8 @@ In the example above, we created a `sequence<Foo>` from a pair of iterators and 
 
 Using a `std::multiset` helped simplify our ordering issue.  Another benefit of it is that we were able to take advantage of the API provided in `std::mutliset` so we're not having to develop a lot of custom code.  Instead we used what has already been provided to us.  However, a beginner not knowing what `upper_bound` and `lower_bound` do may be confused by the implementations (in fact, I actually double-checked that my assumptions were correct).
 
-Knowing that `std::multiset` orders its data, we can simplify the code to make it easier to read.
+Knowing that `std::multiset` orders its data, we can simplify the code to make it easier to read.  Also, we can get a bit more code reuse by calling `getAllFoo`.
+
     auto fooIsLowBar = [=](const Foo &foo) { foo.bar <= bar; };
     virtual sequence<Foo> getAllFooWithHighBar() const {
         return getAllFoo() | skip_while(fooIsLowBar);
